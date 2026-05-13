@@ -1,0 +1,5 @@
+../Core/LIBRERIAS/PWMB.c:24:6:PWM_init	1
+../Core/LIBRERIAS/PWMB.c:33:6:PWM_stop	1
+../Core/LIBRERIAS/PWMB.c:41:6:PWM_valor	1
+../Core/LIBRERIAS/PWMB.c:48:6:PWM_RAW	1
+../Core/LIBRERIAS/PWMB.c:55:6:PWM_valor_escala	1

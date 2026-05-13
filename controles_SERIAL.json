@@ -1,0 +1,193 @@
+[
+    {
+        "id": "1b837d3828e64c2c",
+        "type": "tab",
+        "label": "Flujo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2daf3aa87784b041",
+        "type": "serial out",
+        "z": "1b837d3828e64c2c",
+        "name": "",
+        "serial": "2395890ebf3f4265",
+        "x": 590,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "81381456e8f37f75",
+        "type": "ui_slider",
+        "z": "1b837d3828e64c2c",
+        "name": "",
+        "label": "slider",
+        "tooltip": "",
+        "group": "44c7b55f36f1bd41",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "-90",
+        "max": "90",
+        "step": 1,
+        "className": "",
+        "x": 250,
+        "y": 420,
+        "wires": [
+            [
+                "cd24974b55e47e4e"
+            ]
+        ]
+    },
+    {
+        "id": "cd24974b55e47e4e",
+        "type": "function",
+        "z": "1b837d3828e64c2c",
+        "name": "function 1",
+        "func": "let payload = msg.payload;\nlet texto = String(payload).trim().toUpperCase();\n\nif (texto === \"ATRAS\") {\n    msg.payload = \"ATRAS\";\n    return msg;\n}\n\nif (texto === \"ADELANTE\") {\n    msg.payload = \"avanza\";\n    return msg;\n}\n\nlet valor = Number(payload);\n\nif (!isNaN(valor)) {\n    msg.payload = \"SERVO=\" + valor + \"*\";\n    return msg;\n}\n\n// Si llega algo raro, no manda nada\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 480,
+        "wires": [
+            [
+                "2daf3aa87784b041",
+                "437f1bbca60f22fb"
+            ]
+        ]
+    },
+    {
+        "id": "33d0d1457aefdec2",
+        "type": "ui_button",
+        "z": "1b837d3828e64c2c",
+        "name": "",
+        "group": "44c7b55f36f1bd41",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "ATRAS",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "atras",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 220,
+        "y": 560,
+        "wires": [
+            [
+                "cd24974b55e47e4e"
+            ]
+        ]
+    },
+    {
+        "id": "b145dfdc3c153075",
+        "type": "ui_button",
+        "z": "1b837d3828e64c2c",
+        "name": "",
+        "group": "44c7b55f36f1bd41",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "label": "ADELANTE",
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "payload": "adelante",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "x": 210,
+        "y": 500,
+        "wires": [
+            [
+                "cd24974b55e47e4e"
+            ]
+        ]
+    },
+    {
+        "id": "437f1bbca60f22fb",
+        "type": "ui_text",
+        "z": "1b837d3828e64c2c",
+        "group": "44c7b55f36f1bd41",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "text",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 670,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "2395890ebf3f4265",
+        "type": "serial-port",
+        "name": "ARZ",
+        "serialport": "COM10",
+        "serialbaud": "9600",
+        "databits": 8,
+        "parity": "none",
+        "stopbits": 1,
+        "waitfor": "",
+        "dtr": "none",
+        "rts": "none",
+        "cts": "none",
+        "dsr": "none",
+        "newline": "\\n",
+        "bin": "false",
+        "out": "char",
+        "addchar": "",
+        "responsetimeout": 10000
+    },
+    {
+        "id": "44c7b55f36f1bd41",
+        "type": "ui_group",
+        "name": "CLASE",
+        "tab": "a81a30e5ca0d3ea7",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "a81a30e5ca0d3ea7",
+        "type": "ui_tab",
+        "name": "CLASE",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "a82ed68ea6f21686",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-serialport": "2.0.3",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

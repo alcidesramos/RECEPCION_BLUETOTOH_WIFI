@@ -1,0 +1,5 @@
+../Core/LIBRERIAS/PWMB.c:24:6:PWM_init	16	static
+../Core/LIBRERIAS/PWMB.c:33:6:PWM_stop	16	static
+../Core/LIBRERIAS/PWMB.c:41:6:PWM_valor	16	static
+../Core/LIBRERIAS/PWMB.c:48:6:PWM_RAW	16	static
+../Core/LIBRERIAS/PWMB.c:55:6:PWM_valor_escala	24	static

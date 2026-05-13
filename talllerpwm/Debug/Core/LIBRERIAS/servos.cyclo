@@ -1,0 +1,5 @@
+../Core/LIBRERIAS/servos.c:24:8:SERVO_init	1
+../Core/LIBRERIAS/servos.c:31:6:SERVO_ANG	1
+../Core/LIBRERIAS/servos.c:43:6:SERVO_MICRO	1
+../Core/LIBRERIAS/servos.c:50:6:SERVO_MILI	1
+../Core/LIBRERIAS/servos.c:59:6:SERVO_MUEVE	4
